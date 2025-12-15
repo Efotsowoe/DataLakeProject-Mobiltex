@@ -117,7 +117,7 @@ jobs:
           echo "ℹ️ CDK diff skipped (requires AWS credentials)" >> $GITHUB_STEP_SUMMARY
 
       - name: Upload CloudFormation template
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: cloudformation-template
           path: cdk.out/*.template.json
@@ -243,7 +243,7 @@ jobs:
           EOF
 
       - name: Upload Trivy scan results
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         if: always()
         with:
           name: trivy-security-report
@@ -339,7 +339,7 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         if: always()
         with:
           name: coverage-report
